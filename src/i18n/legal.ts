@@ -215,7 +215,7 @@ export const legal: Record<Lang, LegalDict> = {
           body: [
             { list: [
               "Family sync is an auto-renewable subscription, monthly or yearly, bought in the App Store or in Google Play.",
-              "Its price is 0.99 € a month or 9.99 € a year. The price that applies is the one the store shows before you buy, in your currency.",
+              "Its price is €0.99 a month or €9.99 a year. The price that applies is the one the store shows before you buy, in your currency.",
               "A free trial of 14 days is offered through the store, to people the store finds eligible.",
               "One subscription covers one family space: every home and every phone of the family, within the storage limit the relay announces.",
             ] },
@@ -242,7 +242,7 @@ export const legal: Record<Lang, LegalDict> = {
           ],
         },
         {
-          h: "Your part",
+          h: "Your responsibilities",
           body: [
             "Keep the recovery code of your family in a safe place. The relay holds no key: neither the relay nor the maintainer can open your data or give it back if every phone and the recovery code are lost. Keep an export of your homes as a backup.",
             "Do not use the service to harm it or others, for example by trying to get around its limits. The relay limits the number of requests and the storage of each family space.",
@@ -407,7 +407,7 @@ export const legal: Record<Lang, LegalDict> = {
           body: [
             { list: [
               "La synchronisation familiale est un abonnement à renouvellement automatique, mensuel ou annuel, acheté dans l’App Store ou dans Google Play.",
-              "Son prix est de 0,99 € par mois ou 9,99 € par an. Le prix qui s’applique est celui que le store affiche avant l’achat, dans votre devise.",
+              "Son prix est de 0,99\u00a0€ par mois ou 9,99\u00a0€ par an. Le prix qui s’applique est celui que le store affiche avant l’achat, dans votre devise.",
               "Un essai gratuit de 14 jours est proposé par le store, aux personnes que le store juge éligibles.",
               "Un abonnement couvre un espace familial : tous les logements et tous les téléphones de la famille, dans la limite de stockage annoncée par le relais.",
             ] },
@@ -434,7 +434,7 @@ export const legal: Record<Lang, LegalDict> = {
           ],
         },
         {
-          h: "Votre part",
+          h: "Vos responsabilités",
           body: [
             "Gardez le code de récupération de votre famille en lieu sûr. Le relais ne détient aucune clé : ni le relais ni le mainteneur ne peuvent ouvrir vos données ni vous les rendre si tous les téléphones et le code de récupération sont perdus. Gardez un export de vos logements comme sauvegarde.",
             "N’utilisez pas le service pour lui nuire ou nuire à d’autres, par exemple en cherchant à contourner ses limites. Le relais limite le nombre de requêtes et le stockage de chaque espace familial.",
