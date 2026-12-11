@@ -52,7 +52,7 @@ npm ci              # exact versions from package-lock.json
 npm run build       # checks the design tokens, then writes the static site to dist/
 npm run preview     # serves dist/ on http://localhost:4321
 npm run check       # strict-CSP output, no JavaScript, weight budget
-npm run lighthouse  # Lighthouse, home page in both languages, mobile and desktop
+npm run lighthouse  # Lighthouse, home, privacy and terms in both languages, mobile and desktop
 ```
 
 Set `ASTRO_TELEMETRY_DISABLED=1` to turn off Astro's own build telemetry. `npm run
@@ -62,13 +62,14 @@ lighthouse` needs Chrome (found automatically, or set `CHROME_PATH`).
 
 | Path | Content |
 | --- | --- |
-| `src/i18n/ui.ts` | All page text, English and French, same keys |
-| `src/components/Home.astro`, `Roadmap.astro`, `Steps.astro`, `Video.astro` | Page bodies, shared by both languages |
+| `src/i18n/ui.ts` | All page text, English and French, same keys, except the legal pages |
+| `src/i18n/legal.ts` | Privacy policy and terms of use, English and French, and `LEGAL`: the controller, the contact address and the hosting provider, read from the build environment, and the date of the last change |
+| `src/components/Home.astro`, `Roadmap.astro`, `Steps.astro`, `Video.astro`, `Legal.astro` | Page bodies, shared by both languages |
 | `src/components/Shot.astro` | A screenshot in a browser or phone frame: AVIF and WebP, declared dimensions |
 | `src/assets/app/` | Real application screenshots, English and French |
 | `src/styles/` | `tokens.css` (generated), `font.css`, `global.css` |
 | `design/tokens.json` | Copy of the application's design tokens |
-| `src/pages/` | Routes: `/`, `/roadmap/`, `/video/`, `/fr/`, `/fr/roadmap/`, `/fr/video/`, `/404.html` |
+| `src/pages/` | Routes: `/`, `/roadmap/`, `/video/`, `/privacy/`, `/terms/`, the same under `/fr/`, and `/404.html` |
 | `public/media/` | The video tour: one MP4 narrated in English, its English and French WebVTT subtitles, and its poster |
 | `public/` | Logo, favicons, Open Graph images, `robots.txt` |
 | `scripts/` | Tokens, checks, Lighthouse, Open Graph images |
@@ -87,6 +88,41 @@ lighthouse` needs Chrome (found automatically, or set `CHROME_PATH`).
 - **Same colours as the application.** `npm run tokens` writes `src/styles/tokens.css` from
   `design/tokens.json`, a copy of the application's file. The build fails if the CSS is out
   of date, and CI fails if the copy differs from the application's `main`.
+
+## Privacy policy and terms of use
+
+`/privacy/` and `/terms/` (and their French pages) cover the mobile app and family sync on the
+hosted relay. They are the pages the subscription screen of the app and the listings of the
+stores link to. Every statement comes from the `main` branch of
+[housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile) (`docs/threat-model.md`,
+`docs/protocol.md`, `docs/adr/0005-relay-server.md`, `docs/adr/0006-subscription.md`) and of
+[housecairn-relay](https://github.com/HouseCairn/housecairn-relay) (`docs/subscription.md` and
+the code). A change there that alters what is processed, by whom or for how long is followed by
+a change of these pages and of their date (`LEGAL.updated`).
+
+The identity of the controller, the contact address and the name of the hosting provider are
+never written in the repository. The build reads them from three environment variables, in
+`LEGAL` (`src/i18n/legal.ts`), used by both pages in both languages:
+
+| Variable | Content | Placeholder when it is missing |
+| --- | --- | --- |
+| `LEGAL_CONTROLLER_NAME` | Name of the controller, who provides the hosted service | `[CONTROLLER_NAME]` |
+| `LEGAL_CONTACT_EMAIL` | Contact address for data requests, also the `mailto:` link | `[CONTACT_EMAIL]` |
+| `LEGAL_HOSTING_PROVIDER` | Name of the provider that hosts the relay, its backups and the push gateway | `[HOSTING_PROVIDER]` |
+
+The maintainer sets them as repository variables of GitHub Actions (Settings, Secrets and
+variables, Actions, Variables; variables, not secrets, since they are published on the pages),
+and `.github/workflows/pages.yml` passes them to the build through `env:`. A local build or the
+CI of a pull request without them shows the placeholders. The Pages workflow sets
+`LEGAL_REQUIRED=1`: if one variable is missing, the build fails with the list of the missing
+ones, so the pages are never published with a placeholder. A contact address that is not an
+e-mail address, or a value with a control character, fails every build. Astro escapes the
+values in the HTML, and the address is percent-encoded in its `mailto:` link.
+
+```sh
+LEGAL_CONTROLLER_NAME="Jane Doe" LEGAL_CONTACT_EMAIL="privacy@example.com" \
+LEGAL_HOSTING_PROVIDER="Example Hosting" npm run build
+```
 
 ## Application screenshots
 
@@ -133,8 +169,9 @@ the video page, with a lazy-loaded poster, so the video stays outside its weight
   JSON-LD block, no `data:` URI, no resource from another site (posters and subtitle tracks
   included), no `autoplay`, no JavaScript file, and the budget of the home page (HTML 20 KB
   and CSS 12 KB compressed, one font file of 30 KB at most);
-- `npm run lighthouse`: 100 in SEO and accessibility, at least 95 in the other categories,
-  mobile and desktop, English and French, at most 200 KB transferred on mobile and no JavaScript.
+- `npm run lighthouse`: on the home page, the privacy policy and the terms of use, 100 in SEO
+  and accessibility, at least 95 in the other categories, mobile and desktop, English and
+  French, at most 200 KB transferred on mobile and no JavaScript.
   A first run of the home page, not counted, warms up Chrome.
 
 ## Content Security Policy
@@ -153,7 +190,8 @@ base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 `.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages on every push
 to `main`. The custom domain `housecairn.app` is a repository setting (Settings, Pages),
-not set by the workflow.
+not set by the workflow. The build needs the three repository variables of the legal pages
+(above); without them the workflow fails and the site already online stays as it is.
 
 ## Licence
 

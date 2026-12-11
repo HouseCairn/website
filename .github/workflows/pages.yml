@@ -38,10 +38,17 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
 
+      # The identity on the privacy policy and the terms comes from repository variables
+      # (Settings, Secrets and variables, Actions, Variables), never from the repository.
+      # LEGAL_REQUIRED makes the build fail if one of them is missing.
       - name: Build
         run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
+          LEGAL_REQUIRED: "1"
+          LEGAL_CONTROLLER_NAME: ${{ vars.LEGAL_CONTROLLER_NAME }}
+          LEGAL_CONTACT_EMAIL: ${{ vars.LEGAL_CONTACT_EMAIL }}
+          LEGAL_HOSTING_PROVIDER: ${{ vars.LEGAL_HOSTING_PROVIDER }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
