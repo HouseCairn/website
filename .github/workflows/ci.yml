@@ -47,5 +47,5 @@ jobs:
       - name: CSP, JavaScript and weight checks
         run: npm run check
 
-      - name: Lighthouse (home, English and French, mobile and desktop)
+      - name: Lighthouse (home, privacy and terms, English and French, mobile and desktop)
         run: npm run lighthouse

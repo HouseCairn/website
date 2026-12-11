@@ -1,6 +1,6 @@
-// Lighthouse on the built site (dist/), home page in English and French, mobile and
-// desktop. Fails when SEO or accessibility scores under 100, another category under 95,
-// when the mobile home page transfers
+// Lighthouse on the built site (dist/): home page, privacy policy and terms of use, in English
+// and French, mobile and desktop. Fails when SEO or accessibility scores under 100, another
+// category under 95, when a mobile page transfers
 // more than 200 KB, or when any JavaScript is loaded.
 //   npm run build && npm run lighthouse
 // Chrome is found by chrome-launcher, or set CHROME_PATH. LIGHTHOUSE_REPORT_ONLY=1 prints
@@ -48,7 +48,9 @@ try {
   // scored 90 to 93 in performance ("/" mobile, pull requests #12 and #16) while every other
   // page of the same run scored 100.
   await lighthouse(`${origin}/`, { port: chrome.port, output: "json", logLevel: "error" });
-  for (const [lang, path] of [["en", "/"], ["fr", "/fr/"]]) {
+  // The home page, then the privacy policy and the terms of use, which the app and the stores
+  // link to.
+  for (const path of ["/", "/fr/", "/privacy/", "/fr/privacy/", "/terms/", "/fr/terms/"]) {
     for (const form of ["mobile", "desktop"]) {
       const config = form === "desktop" ? desktopConfig : undefined;
       const result = await lighthouse(`${origin}${path}`, { port: chrome.port, output: "json", logLevel: "error" }, config);

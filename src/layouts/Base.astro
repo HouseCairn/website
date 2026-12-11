@@ -112,6 +112,8 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
           <li><a href={localePath(lang, "roadmap")}>{t.footer.roadmap}</a></li>
           <li><a href={LINKS.security}>{t.footer.security}</a></li>
           <li><a href={LINKS.support}>{t.footer.support}</a></li>
+          <li><a href={localePath(lang, "privacy")} aria-current={slug === "privacy" ? "page" : undefined}>{t.footer.privacy}</a></li>
+          <li><a href={localePath(lang, "terms")} aria-current={slug === "terms" ? "page" : undefined}>{t.footer.terms}</a></li>
           <li><a href={switchHref} hreflang={other} lang={other}>{t.switchLabel}</a></li>
         </ul>
         <p>{t.footer.by} {t.footer.noTracking}</p>

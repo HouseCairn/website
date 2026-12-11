@@ -235,6 +235,16 @@ a.more { display: inline-flex; min-height: 44px; align-items: center; font-weigh
 .nf-fr p { margin: .5rem 0 1.25rem; color: var(--color-text-muted); }
 .page-h .btn { margin-top: 1.5rem; }
 
+/* Privacy policy and terms of use */
+.updated { margin-top: .75rem; font-size: var(--font-size-sm); color: var(--color-stone); }
+.legal { padding-top: 1rem; }
+.legal section + section { margin-top: 2.25rem; }
+.legal h2 { font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.2; font-weight: 800; }
+.legal p, .legal ul { margin: .75rem 0 0; color: var(--color-text-muted); }
+.legal ul { padding-left: 1.2rem; display: grid; gap: .5rem; }
+.legal a { font-weight: 600; color: var(--color-slate); text-underline-offset: .2em; overflow-wrap: anywhere; }
+.legal .see { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+
 /* Footer */
 .ftr { border-top: 1px solid var(--color-border); padding-block: 2rem; font-size: var(--font-size-sm); color: var(--color-text-muted); }
 .ftr .wrap { display: grid; gap: 1rem; }

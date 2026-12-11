@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { localePath, type Lang } from "../i18n/ui";
+import { legal, LEGAL } from "../i18n/legal";
+interface Props { lang: Lang; doc: "privacy" | "terms" }
+const { lang, doc } = Astro.props;
+const l = legal[lang];
+const d = l[doc];
+const other = doc === "privacy" ? "terms" : "privacy";
+const updated = new Date(`${LEGAL.updated}T00:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+});
+---
+<Base lang={lang} title={d.title} description={d.description} slug={doc}>
+  <section class="page-h">
+    <div class="wrap narrow">
+      <h1>{d.h1}</h1>
+      <p class="updated">{l.updated} <time datetime={LEGAL.updated}>{updated}</time></p>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+  <div class="sec legal">
+    <div class="wrap narrow">
+      {d.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.body.map((b) =>
+            typeof b === "string" ? <p>{b}</p>
+            : "list" in b ? <ul>{b.list.map((i) => <li>{i}</li>)}</ul>
+            : <p>{b.p} {b.links.map((k, n) => <>{n > 0 && ", "}<a href={k.href}>{k.label}</a></>)}</p>
+          )}
+        </section>
+      ))}
+      <p class="see"><a href={localePath(lang, other)}>{l.seeAlso[other]}</a></p>
+    </div>
+  </div>
+</Base>

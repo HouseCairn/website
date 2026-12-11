@@ -19,7 +19,7 @@ export const LINKS = {
   license: "https://spdx.org/licenses/AGPL-3.0-only.html",
 } as const;
 
-/** Path of a page in a given language. `slug` is "" for home, "roadmap" for the roadmap. */
+/** Path of a page in a given language. `slug` is "" for home, else the page ("roadmap", "privacy", "terms"). */
 export function localePath(lang: Lang, slug = ""): string {
   const base = lang === "en" ? "/" : `/${lang}/`;
   return slug ? `${base}${slug}/` : base;
@@ -78,7 +78,7 @@ export interface Dict {
   roadmap: { title: string; description: string; h1: string; lead: string; laterH2: string; later: string[]; followCta: string };
   video: { title: string; description: string; h1: string; lead: string; label: string; unsupported: string; download: string; subtitles: string; back: string };
   notFound: { title: string; h1: string; text: string; back: string };
-  footer: { by: string; source: string; docs: string; roadmap: string; security: string; support: string; noTracking: string };
+  footer: { by: string; source: string; docs: string; roadmap: string; security: string; support: string; privacy: string; terms: string; noTracking: string };
 }
 
 export const ui: Record<Lang, Dict> = {
@@ -291,6 +291,8 @@ export const ui: Record<Lang, Dict> = {
       roadmap: "Roadmap",
       security: "Security",
       support: "Support",
+      privacy: "Privacy",
+      terms: "Terms of use",
       noTracking: "This site uses no cookies, no analytics and no external resources.",
     },
   },
@@ -504,6 +506,8 @@ export const ui: Record<Lang, Dict> = {
       roadmap: "Feuille de route",
       security: "Sécurité",
       support: "Soutenir",
+      privacy: "Confidentialité",
+      terms: "Conditions d’utilisation",
       noTracking: "Ce site n’utilise ni cookie, ni mesure d’audience, ni ressource externe.",
     },
   },
