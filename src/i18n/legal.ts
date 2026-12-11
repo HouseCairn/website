@@ -154,6 +154,7 @@ export const legal: Record<Lang, LegalDict> = {
               "Push token: until the phone removes it (when it leaves the family), until the push service reports it is no longer valid, or until the space is deleted.",
               "IP addresses: kept only as counts of requests, per hour, and deleted by the daily clean-up of the relay once the hour is over.",
               "When a subscription ends (expiry or refund), the space stays readable for 30 days, then the relay deletes it with its files. A space that is never paid for is deleted 30 days after its creation. The app warns you 7 days and 1 day before. The data on your phones is never touched.",
+              "Backups of the hosted relay: kept for 7 days. A deleted family space, and what is deleted from a space, also disappears from the backups at most 7 days later.",
             ] },
           ],
         },
@@ -224,7 +225,7 @@ export const legal: Record<Lang, LegalDict> = {
         {
           h: "When the subscription ends",
           body: [
-            "When a subscription ends, by expiry or refund, the family space becomes read-only for 30 days: the phones can still download, but not send. The app tells you 7 days and 1 day before the deletion. Then the relay deletes the space and its files. A space that is never paid for has 30 days from its creation to subscribe.",
+            "When a subscription ends, by expiry or refund, the family space becomes read-only for 30 days: the phones can still download, but not send. The app tells you 7 days and 1 day before the deletion. Then the relay deletes the space and its files, which leave its backups at most 7 days later. A space that is never paid for has 30 days from its creation to subscribe.",
             "The data on your phones is never deleted, whatever the state of the subscription. What a phone could not send waits on it, and goes once the space is paid again.",
           ],
         },
@@ -341,6 +342,7 @@ export const legal: Record<Lang, LegalDict> = {
               "Jeton de notification : jusqu’à ce que le téléphone le retire (quand il quitte la famille), que le service de notifications le déclare invalide, ou que l’espace soit supprimé.",
               "Adresses IP : gardées seulement sous forme de compteurs de requêtes, par heure, et effacées par le nettoyage quotidien du relais une fois l’heure passée.",
               "Quand un abonnement prend fin (expiration ou remboursement), l’espace reste lisible 30 jours, puis le relais le supprime avec ses fichiers. Un espace jamais payé est supprimé 30 jours après sa création. L’application vous prévient 7 jours et 1 jour avant. Les données de vos téléphones ne sont jamais touchées.",
+              "Sauvegardes du relais hébergé : gardées 7 jours. Un espace familial supprimé, et ce qui est supprimé d’un espace, disparaissent aussi des sauvegardes au plus tard 7 jours après.",
             ] },
           ],
         },
@@ -411,7 +413,7 @@ export const legal: Record<Lang, LegalDict> = {
         {
           h: "À la fin de l’abonnement",
           body: [
-            "Quand un abonnement prend fin, par expiration ou remboursement, l’espace familial passe en lecture seule pendant 30 jours : les téléphones peuvent encore télécharger, mais plus envoyer. L’application vous prévient 7 jours et 1 jour avant la suppression. Le relais supprime ensuite l’espace et ses fichiers. Un espace jamais payé a 30 jours à partir de sa création pour s’abonner.",
+            "Quand un abonnement prend fin, par expiration ou remboursement, l’espace familial passe en lecture seule pendant 30 jours : les téléphones peuvent encore télécharger, mais plus envoyer. L’application vous prévient 7 jours et 1 jour avant la suppression. Le relais supprime ensuite l’espace et ses fichiers, qui quittent ses sauvegardes au plus tard 7 jours après. Un espace jamais payé a 30 jours à partir de sa création pour s’abonner.",
             "Les données de vos téléphones ne sont jamais supprimées, quel que soit l’état de l’abonnement. Ce qu’un téléphone n’a pas pu envoyer y attend, et part dès que l’espace est de nouveau payé.",
           ],
         },
