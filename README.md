@@ -63,7 +63,7 @@ lighthouse` needs Chrome (found automatically, or set `CHROME_PATH`).
 | Path | Content |
 | --- | --- |
 | `src/i18n/ui.ts` | All page text, English and French, same keys, except the legal pages |
-| `src/i18n/legal.ts` | Privacy policy and terms of use, English and French, and `LEGAL`: the placeholders of the controller, the contact address and the hosting provider, and the date of the last change |
+| `src/i18n/legal.ts` | Privacy policy and terms of use, English and French, and `LEGAL`: the controller, the contact address and the hosting provider, read from the build environment, and the date of the last change |
 | `src/components/Home.astro`, `Roadmap.astro`, `Steps.astro`, `Video.astro`, `Legal.astro` | Page bodies, shared by both languages |
 | `src/components/Shot.astro` | A screenshot in a browser or phone frame: AVIF and WebP, declared dimensions |
 | `src/assets/app/` | Real application screenshots, English and French |
@@ -101,9 +101,28 @@ the code). A change there that alters what is processed, by whom or for how long
 a change of these pages and of their date (`LEGAL.updated`).
 
 The identity of the controller, the contact address and the name of the hosting provider are
-the placeholders `[CONTROLLER_NAME]`, `[CONTACT_EMAIL]` and `[HOSTING_PROVIDER]`, written once
-in `LEGAL` (`src/i18n/legal.ts`) and used by both pages in both languages. The maintainer sets
-them.
+never written in the repository. The build reads them from three environment variables, in
+`LEGAL` (`src/i18n/legal.ts`), used by both pages in both languages:
+
+| Variable | Content | Placeholder when it is missing |
+| --- | --- | --- |
+| `LEGAL_CONTROLLER_NAME` | Name of the controller, who provides the hosted service | `[CONTROLLER_NAME]` |
+| `LEGAL_CONTACT_EMAIL` | Contact address for data requests, also the `mailto:` link | `[CONTACT_EMAIL]` |
+| `LEGAL_HOSTING_PROVIDER` | Name of the provider that hosts the relay, its backups and the push gateway | `[HOSTING_PROVIDER]` |
+
+The maintainer sets them as repository variables of GitHub Actions (Settings, Secrets and
+variables, Actions, Variables; variables, not secrets, since they are published on the pages),
+and `.github/workflows/pages.yml` passes them to the build through `env:`. A local build or the
+CI of a pull request without them shows the placeholders. The Pages workflow sets
+`LEGAL_REQUIRED=1`: if one variable is missing, the build fails with the list of the missing
+ones, so the pages are never published with a placeholder. A contact address that is not an
+e-mail address, or a value with a control character, fails every build. Astro escapes the
+values in the HTML, and the address is percent-encoded in its `mailto:` link.
+
+```sh
+LEGAL_CONTROLLER_NAME="Jane Doe" LEGAL_CONTACT_EMAIL="privacy@example.com" \
+LEGAL_HOSTING_PROVIDER="Example Hosting" npm run build
+```
 
 ## Application screenshots
 
@@ -171,7 +190,8 @@ base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 `.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages on every push
 to `main`. The custom domain `housecairn.app` is a repository setting (Settings, Pages),
-not set by the workflow.
+not set by the workflow. The build needs the three repository variables of the legal pages
+(above); without them the workflow fails and the site already online stays as it is.
 
 ## Licence
 

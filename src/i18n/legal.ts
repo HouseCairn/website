@@ -6,13 +6,56 @@
 import { LINKS, type Lang } from "./ui";
 
 /**
- * The one place for the identity of the controller and the provider. The maintainer replaces
- * these placeholders before the pages are linked from the app and the stores.
+ * The identity of the controller, the contact address and the hosting provider are never
+ * written in the repository: the build reads them from its environment, LEGAL_CONTROLLER_NAME,
+ * LEGAL_CONTACT_EMAIL and LEGAL_HOSTING_PROVIDER (repository variables of GitHub Actions,
+ * passed by the Pages workflow). When one is missing, the pages show its placeholder, so that
+ * a local build or the CI of a pull request still works; with LEGAL_REQUIRED=1 (the Pages
+ * workflow) the build stops instead, so that a placeholder is never published.
+ * Astro escapes every value in text and attributes; the e-mail address is also checked and
+ * percent-encoded in its mailto: link.
  */
+const missing: string[] = [];
+
+function fromEnv(name: string, placeholder: string): string {
+  const value = (process.env[name] ?? "").trim();
+  if (!value) {
+    missing.push(name);
+    return placeholder;
+  }
+  if (/[\u0000-\u001f\u007f]/.test(value)) throw new Error(`Legal pages: ${name} contains a control character.`);
+  return value;
+}
+
+const controller = fromEnv("LEGAL_CONTROLLER_NAME", "[CONTROLLER_NAME]");
+const contact = fromEnv("LEGAL_CONTACT_EMAIL", "[CONTACT_EMAIL]");
+const host = fromEnv("LEGAL_HOSTING_PROVIDER", "[HOSTING_PROVIDER]");
+
+if (process.env.LEGAL_REQUIRED === "1" && missing.length) {
+  throw new Error(
+    `Legal pages: ${missing.join(", ")} not set. Set them as repository variables of GitHub Actions ` +
+      "(Settings, Secrets and variables, Actions, Variables): the privacy policy and the terms are " +
+      "never published with a placeholder.",
+  );
+}
+
+const EMAIL = /^[A-Za-z0-9.!#$&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/;
+if (!missing.includes("LEGAL_CONTACT_EMAIL") && !EMAIL.test(contact)) {
+  throw new Error("Legal pages: LEGAL_CONTACT_EMAIL is not an e-mail address.");
+}
+
+/** mailto: link of the contact address; the placeholder keeps a link so the pages look the same. */
+function mailto(address: string): string {
+  const at = address.lastIndexOf("@");
+  if (at < 0) return `mailto:${encodeURIComponent(address)}`;
+  return `mailto:${encodeURIComponent(address.slice(0, at))}@${address.slice(at + 1).toLowerCase()}`;
+}
+
+/** The one place for the identity of the controller and the provider, read at build time. */
 export const LEGAL = {
-  controller: "[CONTROLLER_NAME]",
-  contact: "[CONTACT_EMAIL]",
-  host: "[HOSTING_PROVIDER]",
+  controller,
+  contact,
+  host,
   /** Date of the last change of either page, YYYY-MM-DD. */
   updated: "2026-12-11",
 } as const;
@@ -38,7 +81,7 @@ export type Section = { h: string; body: Block[] };
 export interface LegalDoc { title: string; description: string; h1: string; lead: string; sections: Section[] }
 export interface LegalDict { updated: string; privacy: LegalDoc; terms: LegalDoc; seeAlso: { privacy: string; terms: string } }
 
-const mail: Link = { href: `mailto:${LEGAL.contact}`, label: LEGAL.contact };
+const mail: Link = { href: mailto(LEGAL.contact), label: LEGAL.contact };
 
 export const legal: Record<Lang, LegalDict> = {
   en: {
