@@ -171,7 +171,7 @@ export const legal: Record<Lang, LegalDict> = {
             "On Android with a UnifiedPush distributor, the relay sends the wake-up, encrypted and empty, to the address of the distributor you chose.",
             "Barcodes: only if you allow it at your first scan, the phone sends the scanned barcode to Open Products Facts, then Open Food Facts, to fill in the product. They see the code and the IP address of the phone; no name, home, account or identifier of the phone. This goes from your phone to them, not through the maintainer.",
             { p: "The databases:", links: [{ href: L.opf, label: "Open Products Facts" }, { href: L.off, label: "Open Food Facts" }] },
-            "A relay you host yourself may use the push gateway of the project to wake phones; the gateway then receives the push tokens only, and stores nothing. Your data is never sold, and never used for advertising.",
+            "A relay you host yourself may use the push gateway of the project to wake phones. The gateway then receives the push token and the address of the calling relay, and keeps only hourly counts of wake-ups, under a SHA-256 hash of the token and under the address of the relay, to limit their rate; the daily clean-up deletes them once the hour is over. Your data is never sold, and never used for advertising.",
           ],
         },
         {
@@ -363,7 +363,7 @@ export const legal: Record<Lang, LegalDict> = {
             "Sur Android avec un distributeur UnifiedPush, le relais envoie le réveil, chiffré et vide, à l’adresse du distributeur que vous avez choisi.",
             "Codes-barres : seulement si vous l’autorisez à votre premier scan, le téléphone envoie le code-barres scanné à Open Products Facts, puis à Open Food Facts, pour remplir la fiche du produit. Ils voient le code et l’adresse IP du téléphone ; aucun nom, logement, compte ni identifiant du téléphone. Cela va de votre téléphone à eux, sans passer par le mainteneur.",
             { p: "Les bases :", links: [{ href: L.opf, label: "Open Products Facts" }, { href: L.off, label: "Open Food Facts" }] },
-            "Un relais que vous hébergez peut utiliser la passerelle de notifications du projet pour réveiller les téléphones ; la passerelle reçoit alors les jetons de notification seulement, et ne garde rien. Vos données ne sont jamais vendues, ni utilisées pour de la publicité.",
+            "Un relais que vous hébergez peut utiliser la passerelle de notifications du projet pour réveiller les téléphones. La passerelle reçoit alors le jeton de notification et l’adresse du relais appelant, et ne garde que des compteurs horaires de réveils, sous une empreinte SHA-256 du jeton et sous l’adresse du relais, pour en limiter le débit ; le nettoyage quotidien les efface une fois l’heure passée. Vos données ne sont jamais vendues, ni utilisées pour de la publicité.",
           ],
         },
         {
