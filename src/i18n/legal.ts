@@ -143,6 +143,7 @@ export const legal: Record<Lang, LegalDict> = {
             { list: [
               "Storing and passing on the encrypted data of your family, waking your phones and checking your subscription with the store: these are needed to provide family sync, which you subscribe to (performance of a contract, article 6(1)(b) of the GDPR).",
               "Counting requests per IP address on the routes used without a token, to limit their rate and protect the service against abuse: the legitimate interest of keeping the service secure and available (article 6(1)(f) of the GDPR).",
+              "Looking up a scanned barcode in Open Products Facts and Open Food Facts, from your phone: your consent, asked at your first scan (article 6(1)(a) of the GDPR). You withdraw it at any time in the settings of the app, with Online lookup of barcodes; nothing is looked up after that.",
               "Logging the requests at the reverse proxy, for security and to diagnose faults: the legitimate interest of keeping the service secure and working (article 6(1)(f) of the GDPR).",
             ] },
           ],
@@ -185,7 +186,7 @@ export const legal: Record<Lang, LegalDict> = {
         {
           h: "This website",
           body: [
-            "housecairn.app uses no cookies, no analytics and no external resources. It is served by GitHub Pages, and GitHub processes the connection data, such as the IP address, under its own privacy statement.",
+            "housecairn.app uses no cookies, no analytics and no external resources. It is served by GitHub Pages, and GitHub processes the connection data, such as the IP address, under its own privacy statement. GitHub may process them in the United States: it is certified under the EU-U.S. Data Privacy Framework, covered by an adequacy decision of the European Commission, and also relies on the standard contractual clauses of the Commission.",
             { p: "GitHub's statement:", links: [{ href: L.github, label: "GitHub General Privacy Statement" }] },
           ],
         },
@@ -334,6 +335,7 @@ export const legal: Record<Lang, LegalDict> = {
             { list: [
               "Garder et transmettre les données chiffrées de votre famille, réveiller vos téléphones et vérifier votre abonnement auprès du store : c’est nécessaire pour fournir la synchronisation familiale à laquelle vous vous abonnez (exécution d’un contrat, article 6, paragraphe 1, b) du RGPD).",
               "Compter les requêtes par adresse IP sur les routes utilisées sans jeton, pour en limiter le débit et protéger le service des abus : l’intérêt légitime de garder le service sûr et disponible (article 6, paragraphe 1, f) du RGPD).",
+              "Rechercher un code-barres scanné dans Open Products Facts et Open Food Facts, depuis votre téléphone : votre consentement, demandé à votre premier scan (article 6, paragraphe 1, a) du RGPD). Vous le retirez à tout moment dans les réglages de l’application, par Recherche en ligne des codes-barres ; plus rien n’est recherché ensuite.",
               "Journaliser les requêtes au proxy inverse, pour la sécurité et le diagnostic des pannes : l’intérêt légitime de garder le service sûr et en état de marche (article 6, paragraphe 1, f) du RGPD).",
             ] },
           ],
@@ -376,7 +378,7 @@ export const legal: Record<Lang, LegalDict> = {
         {
           h: "Ce site",
           body: [
-            "housecairn.app n’utilise ni cookie, ni mesure d’audience, ni ressource externe. Il est servi par GitHub Pages, et GitHub traite les données de connexion, comme l’adresse IP, selon sa propre déclaration de confidentialité.",
+            "housecairn.app n’utilise ni cookie, ni mesure d’audience, ni ressource externe. Il est servi par GitHub Pages, et GitHub traite les données de connexion, comme l’adresse IP, selon sa propre déclaration de confidentialité. GitHub peut les traiter aux États-Unis : il est certifié au cadre de protection des données UE-États-Unis (Data Privacy Framework), couvert par une décision d’adéquation de la Commission européenne, et s’appuie aussi sur les clauses contractuelles types de la Commission.",
             { p: "La déclaration de GitHub (en anglais) :", links: [{ href: L.github, label: "GitHub General Privacy Statement" }] },
           ],
         },
