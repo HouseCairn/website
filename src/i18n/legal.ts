@@ -179,7 +179,7 @@ export const legal: Record<Lang, LegalDict> = {
           body: [
             "Under the GDPR you have the right to access your data, to have it corrected or erased, to restrict or object to its processing, and to receive it in a portable format. Write to the contact address above.",
             "The relay knows no name and no e-mail address, so a request alone may not be enough to find your family space (article 11 of the GDPR): the reply will tell you what is needed. You will never be asked for your recovery code or your keys.",
-            "You also act on your data yourself: each phone can leave the family, an admin phone can remove other phones, and the app exports every home to an encrypted file. Cancelling the subscription in the store leads to the deletion of the space, as described above.",
+            "You also act on your data yourself: each phone can leave the family, an admin phone can remove other phones, and the app exports every home to an encrypted file. If you cancel the subscription in the store, it runs until the end of the period already paid; then the space is read-only for 30 days, and deleted.",
             { p: "You may lodge a complaint with the French data protection authority, the CNIL, or with the authority of the country where you live:", links: [{ href: L.cnil, label: "cnil.fr" }] },
           ],
         },
@@ -371,7 +371,7 @@ export const legal: Record<Lang, LegalDict> = {
           body: [
             "Le RGPD vous donne le droit d’accéder à vos données, de les faire rectifier ou effacer, d’en limiter le traitement ou de vous y opposer, et de les recevoir dans un format portable. Écrivez à l’adresse de contact ci-dessus.",
             "Le relais ne connaît ni nom ni adresse e-mail : une demande seule peut donc ne pas suffire à retrouver votre espace familial (article 11 du RGPD) ; la réponse vous dira ce qu’il faut. On ne vous demandera jamais votre code de récupération ni vos clés.",
-            "Vous agissez aussi vous-même sur vos données : chaque téléphone peut quitter la famille, un téléphone administrateur peut retirer les autres, et l’application exporte chaque logement dans un fichier chiffré. Résilier l’abonnement dans le store entraîne la suppression de l’espace, comme décrit plus haut.",
+            "Vous agissez aussi vous-même sur vos données : chaque téléphone peut quitter la famille, un téléphone administrateur peut retirer les autres, et l’application exporte chaque logement dans un fichier chiffré. Si vous résiliez l’abonnement dans le store, il court jusqu’à la fin de la période déjà payée ; l’espace passe ensuite 30 jours en lecture seule, puis il est supprimé.",
             { p: "Vous pouvez adresser une réclamation à la CNIL, ou à l’autorité du pays où vous vivez :", links: [{ href: L.cnil, label: "cnil.fr" }] },
           ],
         },
