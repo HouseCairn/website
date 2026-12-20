@@ -95,7 +95,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         "Plan your home's maintenance and renovation work, room by room: what to do, where, when, with what and for how much. Free, self-hosted, works with Home Assistant.",
       statusTag: "Alpha",
-      statusText: "Released as 0.x versions, not yet tested in a real home over time",
+      statusText: "Released as 0.x versions, being tested in a real home",
       h1: "Plan your home's maintenance and renovation work, room by room.",
       lead:
         "HouseCairn keeps the list of everything your house needs, from recurring upkeep such as the smoke detector battery to projects such as repainting the living room. For each job it knows the room, the date, the supplies and the planned cost, and anyone in the household marks it done in one tap. It is free software that you host yourself, works on its own, and connects to Home Assistant if you use it.",
@@ -241,7 +241,7 @@ export const ui: Record<Lang, Dict> = {
         h2: "Honest about where it stands.",
         intro: "No dates are promised: each step is done when it is ready.",
         states: { done: "Done", now: "In progress", next: "Next" },
-        honestStrong: "Not ready for real use yet.",
+        honestStrong: "In testing in a real home.",
         honest: "Versions 0.x are alpha: what HouseCairn stores can still change between them, so keep a backup. The edge image follows the main branch and is for testing only.",
         roadmapLink: "Read the roadmap",
       },
@@ -310,7 +310,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         "Planifiez l’entretien et les travaux de votre maison, pièce par pièce : quoi faire, où, quand, avec quoi et pour combien. Libre, auto-hébergé, compatible Home Assistant.",
       statusTag: "Alpha",
-      statusText: "Publié en versions 0.x, pas encore éprouvé dans une vraie maison",
+      statusText: "Publié en versions 0.x, en test dans une vraie maison",
       h1: "Planifiez l’entretien et les travaux de votre maison, pièce par pièce.",
       lead:
         "HouseCairn tient la liste de tout ce dont votre maison a besoin, de l’entretien récurrent comme la pile du détecteur de fumée aux projets comme repeindre le salon. Pour chaque tâche, il connaît la pièce, la date, le matériel et le coût prévu, et chaque membre du foyer la coche en un geste. C’est un logiciel libre que vous hébergez vous-même, qui fonctionne seul et se relie à Home Assistant si vous l’utilisez.",
@@ -456,7 +456,7 @@ export const ui: Record<Lang, Dict> = {
         h2: "Franc sur où il en est.",
         intro: "Aucune date n’est promise : chaque étape est terminée quand elle est prête.",
         states: { done: "Fait", now: "En cours", next: "À venir" },
-        honestStrong: "Pas encore prêt pour un usage réel.",
+        honestStrong: "En test dans une vraie maison.",
         honest: "Les versions 0.x sont en alpha : ce que HouseCairn enregistre peut encore changer d’une version à l’autre, gardez donc une sauvegarde. L’image edge suit la branche principale et ne sert qu’aux tests.",
         roadmapLink: "Lire la feuille de route",
       },
