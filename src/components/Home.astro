@@ -38,7 +38,7 @@ const pillClass = { ok: "pill pill-ok", part: "pill pill-part", planned: "pill" 
 <Base lang={lang} title={h.title} description={h.description} slug="" jsonLd={softwareJsonLd(lang, Astro.site!)}>
   <section class="hero" aria-labelledby="h1">
     <div class="wrap">
-      <a class="status" href="#status"><span class="tag">{h.statusTag}</span> {h.statusText}</a>
+      <a class="status" href="#status"><span class="tag">{h.statusTag}</span></a>
       <h1 id="h1">{h.h1}</h1>
       <p class="lead">{h.lead}</p>
       <h2 class="examples-h" id="examples-h">{h.examplesLabel}</h2>
@@ -203,7 +203,7 @@ const pillClass = { ok: "pill pill-ok", part: "pill pill-part", planned: "pill" 
         <p>{h.status.intro}</p>
       </div>
       <Steps lang={lang} />
-      <p class="honest"><strong>{h.status.honestStrong}</strong> {h.status.honest}</p>
+      <p class="honest">{h.status.honest}</p>
       <a class="more" href={localePath(lang, "roadmap")}>{h.status.roadmapLink}</a>
     </div>
   </section>
