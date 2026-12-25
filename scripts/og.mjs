@@ -78,7 +78,7 @@ const texts = {
     foot: "Open source · Self-hosted · housecairn.app",
   },
   fr: {
-    lines: ["L'entretien de votre maison,", "sans rien avoir à retenir."],
+    lines: ["L’entretien de votre maison,", "sans rien avoir à retenir."],
     foot: "Logiciel libre · Auto-hébergé · housecairn.app",
   },
 };
