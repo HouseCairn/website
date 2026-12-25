@@ -4,14 +4,12 @@
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Site](https://img.shields.io/badge/site-housecairn.app-41BDF5)](https://housecairn.app)
 
-**Plan your home's maintenance and renovation work, room by room.**
+**Your home's upkeep, remembered for you.**
 
-[HouseCairn](https://github.com/HouseCairn/housecairn) keeps the list of everything your house needs, from recurring upkeep
-such as the smoke detector battery to projects such as repainting the living
-room. For each job it knows the room, the date, the supplies and the planned
-cost, and anyone in the household marks it done in one tap. It is free software
-that you host yourself, works on its own, and connects to Home Assistant if you
-use it.
+[HouseCairn](https://github.com/HouseCairn/housecairn) tracks what each room and
+appliance needs, reminds the household when it's due, and tells you what to buy.
+Projects, quotes and budget too. It is free software that you host yourself
+(self-hosting is free), and it connects to Home Assistant if you use it.
 
 This repository is the public website of HouseCairn, <https://housecairn.app>:
 English at `/`, French at `/fr/`.

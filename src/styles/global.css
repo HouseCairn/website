@@ -97,6 +97,7 @@ a { color: inherit; }
   background: var(--color-sand);
 }
 .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.cta-more { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .25rem; }
 .facts {
   display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 1.4rem 0 0; padding: 0; list-style: none;
   font-size: var(--font-size-sm); font-weight: 600; color: var(--color-stone);

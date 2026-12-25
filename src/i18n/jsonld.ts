@@ -10,7 +10,7 @@ export function softwareJsonLd(lang: Lang, site: URL) {
     url: new URL(localePath(lang), site).href,
     inLanguage: ["en", "fr"],
     applicationCategory: "LifestyleApplication",
-    operatingSystem: "Linux (Docker)",
+    operatingSystem: "Linux (Docker), iOS (beta)",
     isAccessibleForFree: true,
     license: LINKS.license,
     installUrl: lang === "fr" ? LINKS.installFr : LINKS.install,

@@ -74,12 +74,12 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 const texts = {
   en: {
-    lines: ["Plan your home's", "maintenance and renovation", "work, room by room."],
-    foot: "Free and open-source · Self-hosted · housecairn.app",
+    lines: ["Your home's upkeep,", "remembered for you."],
+    foot: "Open source · Self-hosted · housecairn.app",
   },
   fr: {
-    lines: ["Planifiez l’entretien et", "les travaux de votre maison,", "pièce par pièce."],
-    foot: "Libre et open source · Auto-hébergé · housecairn.app",
+    lines: ["L’entretien de votre maison,", "sans rien avoir à retenir."],
+    foot: "Logiciel libre · Auto-hébergé · housecairn.app",
   },
 };
 
