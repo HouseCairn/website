@@ -46,9 +46,13 @@ const pillClass = { ok: "pill pill-ok", part: "pill pill-part", planned: "pill" 
         {h.examples.map((e) => <li>{e}</li>)}
       </ul>
       <div class="cta">
-        <a class="btn btn-p" href={install}>{h.ctaInstall} <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-s" href={LINKS.source}>{h.ctaSource}</a>
+        <a class="btn btn-p" href={LINKS.demo}>{h.ctaDemo} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-s" href={LINKS.testflight}>{h.ctaPhone}</a>
       </div>
+      <p class="cta-more">
+        <a class="more" href={install}>{h.ctaInstall}</a>
+        <a class="more" href={LINKS.source}>{h.ctaSource}</a>
+      </p>
       <ul class="facts" aria-label={h.factsLabel}>
         {h.facts.map((f) => <li>{f}</li>)}
       </ul>

@@ -8,6 +8,9 @@ export type Lang = keyof typeof languages;
 
 export const LINKS = {
   source: "https://github.com/HouseCairn/housecairn",
+  demo: "https://demo.housecairn.app",
+  // Public invitation link of the iPhone beta, the same one the app shows in About.
+  testflight: "https://testflight.apple.com/join/eygTuxTT",
   haApp: "https://github.com/HouseCairn/home-assistant-addons",
   haIntegration: "https://github.com/HouseCairn/home-assistant-housecairn",
   docs: "https://docs.housecairn.app/",
@@ -46,6 +49,8 @@ export interface Dict {
     lead: string;
     examplesLabel: string;
     examples: string[];
+    ctaDemo: string;
+    ctaPhone: string;
     ctaInstall: string;
     ctaSource: string;
     factsLabel: string;
@@ -90,13 +95,13 @@ export const ui: Record<Lang, Dict> = {
     switchShort: "FR",
     switchAria: "Lire cette page en français",
     home: {
-      title: "HouseCairn: plan your home's maintenance and renovation work",
+      title: "HouseCairn: your home's upkeep, remembered for you",
       description:
-        "Plan your home's maintenance and renovation work, room by room: what to do, where, when, with what and for how much. Free, self-hosted, works with Home Assistant.",
+        "Your home's upkeep, remembered for you: tasks by room and appliance, reminders, what to buy. Free software, self-hosted, on your phone and with Home Assistant.",
       statusTag: "Alpha",
-      h1: "Plan your home's maintenance and renovation work, room by room.",
+      h1: "Your home's upkeep, remembered for you.",
       lead:
-        "HouseCairn keeps the list of everything your house needs, from recurring upkeep such as the smoke detector battery to projects such as repainting the living room. For each job it knows the room, the date, the supplies and the planned cost, and anyone in the household marks it done in one tap. It is free software that you host yourself, works on its own, and connects to Home Assistant if you use it.",
+        "HouseCairn tracks what each room and appliance needs, reminds the household when it's due, and tells you what to buy. Projects, quotes and budget too. Free software you host yourself, with Home Assistant if you use it.",
       examplesLabel: "For example",
       examples: [
         "Test the smoke detector every six months, without remembering the last time.",
@@ -104,7 +109,9 @@ export const ui: Record<Lang, Dict> = {
         "Book the yearly boiler service, with the boiler's model and warranty at hand.",
         "Repaint the living room, with its quotes and its budget, planned, committed and paid.",
       ],
-      ctaInstall: "Read the install guide",
+      ctaDemo: "Try the demo",
+      ctaPhone: "Get the phone app (iOS beta)",
+      ctaInstall: "Install it yourself",
       ctaSource: "View the source on GitHub",
       factsLabel: "Key facts",
       facts: ["Free software, AGPL-3.0", "Self-hosted, one container", "No telemetry", "English and French"],
@@ -127,7 +134,7 @@ export const ui: Record<Lang, Dict> = {
         },
         projects: {
           h3: "Projects, with the numbers next to them.",
-          text: "Quotes and budget lines planned, committed and paid. Compare projects side by side to decide what comes first, within a yearly envelope.",
+          text: "Quotes and budget lines planned, committed and paid. Compare projects side by side to decide what comes first, within your yearly budget.",
           shot: { alt: "Projects screen on a phone: no envelope set for this year with a button to set it, filters, the project Repaint the living room planned at 890 euros, and a button to compare ticked projects. Demo data." },
         },
         rooms: {
@@ -137,18 +144,19 @@ export const ui: Record<Lang, Dict> = {
         },
         alsoLabel: "Also included",
         also: [
-          { title: "The whole household", text: "Owner, member and read-only roles, invitations by link or by e-mail." },
+          { title: "The whole household", text: "Manager, member and view-only roles, invitations by link or by e-mail." },
           { title: "Stock and supplies", text: "References, suppliers and the last price paid." },
           { title: "Notifications", text: "Through Apprise: ntfy, Gotify, Signal, Matrix, Telegram, e-mail and more." },
           { title: "Your data, open", text: "Full export and restore, CSV import, a REST API described with OpenAPI, tokens limited by right, home and duration." },
           { title: "Sign-in", text: "Passkeys, authenticator app, recovery codes and OpenID Connect single sign-on." },
+          { title: "A phone app", text: "iOS in beta, offline first. Use it alone on the phone, with your household, or with your own server. Family sync is a subscription." },
           { title: "Built for the phone", text: "Bottom navigation and large touch targets; the same app on a computer." },
         ],
         note: "These features are on the main branch. Released versions are alpha.",
       },
       usage: {
         "eyebrow": "How it's used",
-        "h2": "Two jobs, from start to end.",
+        "h2": "Two examples, start to finish.",
         "intro": "Each feature named here is on the main branch. Real screenshots of the application, with demo data.",
         "a": {
           "h3": "Descaling the espresso machine",
@@ -172,7 +180,7 @@ export const ui: Record<Lang, Dict> = {
             "The project holds its tasks: choose the tiles, remove the old bathtub.",
             "Two plumbers' quotes, compared; the one at €2,850 is accepted on the plumber's budget line.",
             "Inspiration links stay with the project.",
-            "An envelope for the year: €6,000 for the projects and the upkeep.",
+            "A yearly budget: €6,000 for the projects and the upkeep.",
             "Planned €4,200, committed €2,850, paid €480."
           ],
           "shot": {
@@ -190,7 +198,7 @@ export const ui: Record<Lang, Dict> = {
       integrations: {
         eyebrow: "Integrations",
         h2: "Works on its own. Connects to what you already run.",
-        intro: "Every connector is optional and HouseCairn works fully without them. Data stays where it belongs: documents in Paperless-ngx, transactions in Sure.",
+        intro: "Every connector is optional and HouseCairn works fully without them. Data stays where it belongs: documents stay in Paperless-ngx.",
         list: [
           {
             title: "Home Assistant",
@@ -208,23 +216,15 @@ export const ui: Record<Lang, Dict> = {
             title: "Paperless-ngx",
             flow: ["HouseCairn", "→", "Paperless-ngx"],
             flowLabel: "HouseCairn links to Paperless-ngx documents",
-            text: "A quote keeps the number and the link of its document in Paperless-ngx; the document stays there. Nothing is read from Paperless-ngx yet.",
+            text: "A quote keeps the number and the link of its document in Paperless-ngx; the document stays there. HouseCairn does not read from Paperless-ngx.",
             state: "part",
             pill: "Partial",
-          },
-          {
-            title: "Sure",
-            flow: ["Sure", "→", "HouseCairn"],
-            flowLabel: "HouseCairn will read amounts from Sure",
-            text: "Match a real transaction to a budget line to take its amount, without ever creating one. Today, paid amounts are typed in HouseCairn.",
-            state: "planned",
-            pill: "Planned",
           },
         ],
       },
       private: {
         eyebrow: "Self-hosted and private",
-        h2: "Your house is private. The software is built around that.",
+        h2: "Your home is private. HouseCairn is built to keep it that way.",
         list: [
           { title: "No telemetry, no outside account", text: "No outgoing call unless you configure one." },
           { title: "Least privilege", text: "Each integration and each token gets only the access it needs." },
@@ -255,7 +255,8 @@ export const ui: Record<Lang, Dict> = {
     steps: [
       { state: "done", title: "Repository and CI", text: "Licence, checks on every pull request, images with signed provenance." },
       { state: "now", title: "Web MVP", text: "Rooms, tasks, Today, household, stock, projects and budget." },
-      { state: "now", title: "Integrations", text: "Home Assistant app and integration to try; Paperless-ngx and Sure next." },
+      { state: "now", title: "Integrations", text: "Home Assistant app and integration to try." },
+      { state: "now", title: "Phone app", text: "In progress: iOS and Android, offline first; iPhone beta on TestFlight." },
       { state: "next", title: "Real-world use", text: "Day to day in a real house, to find what is missing." },
       { state: "next", title: "Public v0.x", text: "First releases for self-hosters." },
       { state: "next", title: "v1.0", text: "The planned feature set, complete." },
@@ -277,7 +278,7 @@ export const ui: Record<Lang, Dict> = {
       h1: "Roadmap",
       lead: "The milestones, in order. No dates are promised: each step is done when it is ready.",
       laterH2: "Later",
-      later: ["An MCP server", "Outgoing webhooks", "A native iOS app, maybe"],
+      later: ["Reading amounts from Sure", "An MCP server", "Outgoing webhooks"],
       followCta: "Follow progress on GitHub",
     },
     notFound: { title: "Page not found · HouseCairn", h1: "Page not found", text: "This page does not exist, or not anymore.", back: "Back to the home page" },
@@ -303,13 +304,13 @@ export const ui: Record<Lang, Dict> = {
     switchShort: "EN",
     switchAria: "Read this page in English",
     home: {
-      title: "HouseCairn : planifiez l’entretien et les travaux de votre maison",
+      title: "HouseCairn : l'entretien de votre maison, sans rien avoir à retenir",
       description:
-        "Planifiez l’entretien et les travaux de votre maison, pièce par pièce : quoi faire, où, quand, avec quoi et pour combien. Libre, auto-hébergé, compatible Home Assistant.",
+        "L'entretien de votre maison, sans rien avoir à retenir : tâches par pièce et appareil, rappels, à racheter. Logiciel libre auto-hébergé, sur téléphone et avec Home Assistant.",
       statusTag: "Alpha",
-      h1: "Planifiez l’entretien et les travaux de votre maison, pièce par pièce.",
+      h1: "L'entretien de votre maison, sans rien avoir à retenir.",
       lead:
-        "HouseCairn tient la liste de tout ce dont votre maison a besoin, de l’entretien récurrent comme la pile du détecteur de fumée aux projets comme repeindre le salon. Pour chaque tâche, il connaît la pièce, la date, le matériel et le coût prévu, et chaque membre du foyer la coche en un geste. C’est un logiciel libre que vous hébergez vous-même, qui fonctionne seul et se relie à Home Assistant si vous l’utilisez.",
+        "HouseCairn suit ce dont chaque pièce et chaque appareil ont besoin, prévient le foyer à l'échéance et dit quoi racheter. Projets, devis et budget en plus. Logiciel libre auto-hébergé, relié à Home Assistant si vous l'utilisez.",
       examplesLabel: "Par exemple",
       examples: [
         "Tester le détecteur de fumée tous les six mois, sans retenir la dernière fois.",
@@ -317,7 +318,9 @@ export const ui: Record<Lang, Dict> = {
         "Prévoir l’entretien annuel de la chaudière, avec son modèle et sa garantie sous la main.",
         "Repeindre le salon, avec ses devis et son budget, prévu, engagé et payé.",
       ],
-      ctaInstall: "Lire le guide d’installation",
+      ctaDemo: "Essayer la démo",
+      ctaPhone: "Installer l'appli téléphone (iOS en bêta)",
+      ctaInstall: "L'héberger vous-même",
       ctaSource: "Voir le code sur GitHub",
       factsLabel: "En bref",
       facts: ["Logiciel libre, AGPL-3.0", "Auto-hébergé, un seul conteneur", "Aucune télémétrie", "Anglais et français"],
@@ -340,7 +343,7 @@ export const ui: Record<Lang, Dict> = {
         },
         projects: {
           h3: "Les projets, avec les chiffres à côté.",
-          text: "Devis et lignes de budget prévues, engagées et payées. Comparez les projets côte à côte pour décider par quoi commencer, dans une enveloppe annuelle.",
+          text: "Devis et postes prévus, engagés et payés. Comparez les projets côte à côte pour décider par quoi commencer, dans le budget de l'année.",
           shot: { alt: "Écran Projets sur téléphone : aucune enveloppe fixée pour cette année avec un bouton pour la fixer, des filtres, le projet Repeindre le salon prévu à 890 euros et un bouton pour comparer les projets cochés. Données de démonstration." },
         },
         rooms: {
@@ -350,18 +353,19 @@ export const ui: Record<Lang, Dict> = {
         },
         alsoLabel: "Aussi inclus",
         also: [
-          { title: "Tout le foyer", text: "Rôles propriétaire, membre et lecture seule, invitations par lien ou par e-mail." },
+          { title: "Tout le foyer", text: "Rôles gestionnaire, membre et consultation, invitations par lien ou par e-mail." },
           { title: "Stock et fournitures", text: "Références, fournisseurs et dernier prix payé." },
           { title: "Notifications", text: "Par Apprise : ntfy, Gotify, Signal, Matrix, Telegram, e-mail et d’autres." },
           { title: "Vos données, ouvertes", text: "Export et restauration complets, import CSV, API REST décrite en OpenAPI, jetons limités par droit, logement et durée." },
           { title: "Connexion", text: "Clés d’accès, application d’authentification, codes de récupération et authentification unique OpenID Connect." },
+          { title: "Une appli téléphone", text: "iOS en bêta, hors ligne d'abord. Utilisez-la seul sur le téléphone, avec votre foyer ou avec votre propre serveur. La synchronisation en famille est un abonnement." },
           { title: "Pensée pour le téléphone", text: "Navigation en bas et grandes zones tactiles ; la même application sur ordinateur." },
         ],
         note: "Ces fonctions sont dans la branche principale. Les versions publiées sont en alpha.",
       },
       usage: {
         "eyebrow": "Comment ça s’utilise",
-        "h2": "Deux travaux, du début à la fin.",
+        "h2": "Deux exemples, du début à la fin.",
         "intro": "Chaque fonction citée ici est dans la branche principale. Vraies captures de l’application, avec des données de démonstration.",
         "a": {
           "h3": "Le détartrage de la machine expresso",
@@ -383,9 +387,9 @@ export const ui: Record<Lang, Dict> = {
           "h3": "La rénovation de la salle de bain",
           "steps": [
             "Le projet porte ses tâches : choisir le carrelage, déposer l’ancienne baignoire.",
-            "Deux devis de plombier, comparés ; celui à 2 850 € est accepté sur la ligne du plombier.",
+            "Deux devis de plombier, comparés ; celui à 2 850 € est accepté sur le poste du plombier.",
             "Les liens d’inspiration restent avec le projet.",
-            "Une enveloppe pour l’année : 6 000 € pour les projets et l’entretien.",
+            "Un budget de l'année : 6 000 € pour les projets et l'entretien.",
             "Prévu 4 200 €, engagé 2 850 €, payé 480 €."
           ],
           "shot": {
@@ -403,7 +407,7 @@ export const ui: Record<Lang, Dict> = {
       integrations: {
         eyebrow: "Intégrations",
         h2: "Fonctionne seul. Se relie à ce que vous avez déjà.",
-        intro: "Chaque connecteur est facultatif et HouseCairn fonctionne entièrement sans eux. Les données restent à leur place : les documents dans Paperless-ngx, les transactions dans Sure.",
+        intro: "Chaque connecteur est facultatif et HouseCairn fonctionne entièrement sans eux. Les données restent à leur place : les documents restent dans Paperless-ngx.",
         list: [
           {
             title: "Home Assistant",
@@ -421,23 +425,15 @@ export const ui: Record<Lang, Dict> = {
             title: "Paperless-ngx",
             flow: ["HouseCairn", "→", "Paperless-ngx"],
             flowLabel: "HouseCairn renvoie vers les documents de Paperless-ngx",
-            text: "Un devis garde le numéro et le lien de son document dans Paperless-ngx ; le document reste là-bas. Rien n’est encore lu depuis Paperless-ngx.",
+            text: "Un devis garde le numéro et le lien de son document dans Paperless-ngx ; le document reste là-bas. HouseCairn ne lit rien dans Paperless-ngx.",
             state: "part",
             pill: "Partiel",
-          },
-          {
-            title: "Sure",
-            flow: ["Sure", "→", "HouseCairn"],
-            flowLabel: "HouseCairn lira les montants dans Sure",
-            text: "Rapprocher une vraie transaction d’une ligne de budget pour reprendre son montant, sans jamais en créer. Aujourd’hui, les montants payés se saisissent dans HouseCairn.",
-            state: "planned",
-            pill: "Prévu",
           },
         ],
       },
       private: {
         eyebrow: "Auto-hébergé et privé",
-        h2: "Votre maison est privée. Le logiciel est conçu autour de ça.",
+        h2: "Votre maison est privée. HouseCairn est conçu pour qu'elle le reste.",
         list: [
           { title: "Aucune télémétrie, aucun compte extérieur", text: "Aucun appel sortant sauf si vous le configurez." },
           { title: "Moindre privilège", text: "Chaque intégration et chaque jeton n’ont que les accès nécessaires." },
@@ -449,7 +445,7 @@ export const ui: Record<Lang, Dict> = {
       },
       status: {
         eyebrow: "État du projet",
-        h2: "Franc sur où il en est.",
+        h2: "Où en est le projet, sans détour.",
         intro: "Aucune date n’est promise : chaque étape est terminée quand elle est prête.",
         states: { done: "Fait", now: "En cours", next: "À venir" },
         honest: "Les versions 0.x sont en alpha : ce que HouseCairn enregistre peut encore changer d’une version à l’autre, gardez donc une sauvegarde. L’image edge suit la branche principale et ne sert qu’aux tests.",
@@ -468,7 +464,8 @@ export const ui: Record<Lang, Dict> = {
     steps: [
       { state: "done", title: "Dépôt et intégration continue", text: "Licence, vérifications sur chaque pull request, images à provenance signée." },
       { state: "now", title: "MVP web", text: "Pièces, tâches, Aujourd’hui, foyer, stock, projets et budget." },
-      { state: "now", title: "Intégrations", text: "Application et intégration Home Assistant à essayer ; Paperless-ngx et Sure ensuite." },
+      { state: "now", title: "Intégrations", text: "Application et intégration Home Assistant à essayer." },
+      { state: "now", title: "Application mobile", text: "En cours : iOS et Android, hors ligne d'abord ; bêta iPhone sur TestFlight." },
       { state: "next", title: "Usage réel", text: "Au quotidien dans une vraie maison, pour trouver ce qui manque." },
       { state: "next", title: "v0.x publique", text: "Premières versions pour l’auto-hébergement." },
       { state: "next", title: "v1.0", text: "L’ensemble des fonctions prévues, complet." },
@@ -477,7 +474,7 @@ export const ui: Record<Lang, Dict> = {
       "title": "Visite en vidéo · HouseCairn",
       "description": "Une visite de HouseCairn en deux minutes : l’essentiel, puis deux exemples, le détartrage d’une machine expresso et la rénovation d’une salle de bain. Commentée en anglais, sous-titrée en français et en anglais.",
       "h1": "Visite en vidéo",
-      "lead": "L’essentiel, puis les deux exemples de l’accueil, en deux minutes. Commentée en anglais, sous-titrée en français. Filmée dans la vraie application, avec des données de démonstration.",
+      "lead": "L’essentiel, puis les deux exemples de l’accueil, en deux minutes. Commentée en anglais, sous-titrée en français et en anglais. Filmée dans la vraie application, avec des données de démonstration.",
       "label": "Visite en vidéo de HouseCairn, commentée en anglais, sous-titrée",
       "unsupported": "Votre navigateur ne peut pas lire cette vidéo ici.",
       "download": "Télécharger la vidéo (MP4, 24 Mo, en anglais)",
@@ -490,7 +487,7 @@ export const ui: Record<Lang, Dict> = {
       h1: "Feuille de route",
       lead: "Les étapes, dans l’ordre. Aucune date n’est promise : chaque étape est terminée quand elle est prête.",
       laterH2: "Plus tard",
-      later: ["Un serveur MCP", "Des webhooks sortants", "Peut-être une application iOS native"],
+      later: ["La lecture des montants dans Sure", "Un serveur MCP", "Des webhooks sortants"],
       followCta: "Suivre l’avancement sur GitHub",
     },
     notFound: { title: "Page introuvable · HouseCairn", h1: "Page introuvable", text: "Cette page n’existe pas, ou plus.", back: "Retour à l’accueil" },
