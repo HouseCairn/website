@@ -14,7 +14,7 @@ Projects, quotes and budget too. It is free software that you host yourself
 This repository is the public website of HouseCairn, <https://housecairn.app>:
 English at `/`, French at `/fr/`.
 
-![The home page of housecairn.app on a desktop browser: the title "Plan your home's maintenance and renovation work, room by room.", the paragraph that says what HouseCairn does, and the first examples.](docs/screenshot.webp)
+![The home page of housecairn.app on a desktop browser: the title "Your home's upkeep, remembered for you.", the paragraph that says what HouseCairn does, the first examples, and the Today screen of the application in a browser and on a phone.](docs/screenshot.webp)
 
 For example:
 
@@ -34,7 +34,7 @@ cookies, no analytics and no external resources: the Manrope font is self-hosted
 - [housecairn](https://github.com/HouseCairn/housecairn): the web application, to install first.
 - [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons): HouseCairn as a Home Assistant app (add-on).
 - [home-assistant-housecairn](https://github.com/HouseCairn/home-assistant-housecairn): the Home Assistant integration (HACS).
-- [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, in development, not on the stores yet.
+- [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, iPhone beta on TestFlight, not on the stores yet.
 - [website](https://github.com/HouseCairn/website): the site <https://housecairn.app> (this repository).
 
 Website: <https://housecairn.app>. Documentation, in English and French:
@@ -89,7 +89,7 @@ lighthouse` needs Chrome (found automatically, or set `CHROME_PATH`).
 
 ## Privacy policy and terms of use
 
-`/privacy/` and `/terms/` (and their French pages) cover the mobile app and family sync on the
+`/privacy/` and `/terms/` (and their French pages) cover the mobile app and household sync on the
 hosted relay. They are the pages the subscription screen of the app and the listings of the
 stores link to. Every statement comes from the `main` branch of
 [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile) (`docs/threat-model.md`,

@@ -1,5 +1,5 @@
 name: Something does not work
-description: Tell us what went wrong with the Housecairn website.
+description: Tell us what went wrong with the HouseCairn website.
 labels:
   - bug
 assignees:
