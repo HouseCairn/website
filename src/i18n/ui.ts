@@ -135,7 +135,7 @@ export const ui: Record<Lang, Dict> = {
         projects: {
           h3: "Projects, with the numbers next to them.",
           text: "Quotes and budget lines planned, committed and paid. Compare projects side by side to decide what comes first, within your yearly budget.",
-          shot: { alt: "Projects screen on a phone: a yearly budget of €6,000 with €2,670 left, a search box, and two planned projects with the amount left on each, Repaint the living room (€890) and Redo the bathroom (€4,200), above an Add a project button. Demo data." },
+          shot: { alt: "Projects screen on a phone: a yearly budget of €6,000 with €2,670 left, a search box, and two planned projects with the amount left on each, Repaint the living room (€890 left) and Redo the bathroom (planned €4,200, €870 left), above an Add a project button. Demo data." },
         },
         rooms: {
           h3: "Everything about each room.",
@@ -334,7 +334,7 @@ export const ui: Record<Lang, Dict> = {
         intro: "De vraies captures de la branche principale, avec des données de démonstration. Rien n’est dessiné ni simulé.",
         today: {
           h3: "À faire : une liste, un geste.",
-          text: "D’abord le retard, puis ce qui tombe aujourd’hui, puis ce qui arrive. Chaque membre du foyer coche une tâche en un geste, et la suivante se planifie seule.",
+          text: "D’abord le retard, puis la semaine, puis la suite. Chaque membre du foyer coche une tâche en un geste, et la suivante se planifie seule.",
           ticks: [
             "Répéter à date fixe, après la dernière fois, ou seulement pendant une saison",
             "Signaler un problème en deux champs, avec une photo si besoin",
@@ -345,7 +345,7 @@ export const ui: Record<Lang, Dict> = {
         projects: {
           h3: "Les projets, avec les chiffres à côté.",
           text: "Devis et postes prévus, engagés et payés. Comparez les projets côte à côte pour décider par quoi commencer, dans le budget de l’année.",
-          shot: { alt: "Écran Projets sur téléphone : un budget annuel de 6 000 € dont 2 670 € restants, une recherche, et deux projets prévus avec le reste de chacun, Repeindre le salon (890 €) et Refaire la salle de bain (4 200 €), au-dessus d’un bouton Ajouter un projet. Données de démonstration." },
+          shot: { alt: "Écran Projets sur téléphone : un budget annuel de 6 000 € dont 2 670 € restants, une recherche, et deux projets prévus avec le reste de chacun, Repeindre le salon (890 € restants) et Refaire la salle de bain (prévu 4 200 €, 870 € restants), au-dessus d’un bouton Ajouter un projet. Données de démonstration." },
         },
         rooms: {
           h3: "Tout sur chaque pièce.",
