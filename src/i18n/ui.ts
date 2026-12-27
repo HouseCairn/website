@@ -80,7 +80,7 @@ export interface Dict {
   };
   steps: (Item & { state: StepState })[];
   roadmap: { title: string; description: string; h1: string; lead: string; laterH2: string; later: string[]; followCta: string };
-  video: { title: string; description: string; h1: string; lead: string; label: string; unsupported: string; download: string; subtitles: string; back: string };
+  video: { title: string; description: string; h1: string; lead: string; label: string; unsupported: string; download: string; subtitles: string; back: string; note: string };
   notFound: { title: string; h1: string; text: string; back: string };
   footer: { by: string; source: string; docs: string; roadmap: string; security: string; support: string; privacy: string; terms: string; noTracking: string };
 }
@@ -98,7 +98,7 @@ export const ui: Record<Lang, Dict> = {
       title: "HouseCairn: your home's upkeep, remembered for you",
       description:
         "Your home's upkeep, remembered for you: tasks by room and appliance, reminders, what to buy. Free software, self-hosted, on your phone and with Home Assistant.",
-      statusTag: "Alpha",
+      statusTag: "Beta",
       h1: "Your home's upkeep, remembered for you.",
       lead:
         "HouseCairn tracks what each room and appliance needs, reminds the household when it's due, and tells you what to buy. Projects, quotes and budget too. Free software you host yourself, with Home Assistant if you use it.",
@@ -116,31 +116,31 @@ export const ui: Record<Lang, Dict> = {
       factsLabel: "Key facts",
       facts: ["Free software, AGPL-3.0", "Self-hosted, one container", "No telemetry", "English and French"],
       heroPhone: {
-        alt: "HouseCairn on a phone, Today screen: one overdue task (test the smoke detector, 3 days late), two tasks due today and one coming up, each with a Done button. Demo data.",
+        alt: "HouseCairn on a phone, To do screen: one thing overdue (test the smoke detector, 3 days late) and three tasks this week (clean the ventilation filter, descaling, the boiler yearly service), each with a check button to mark it done. Demo data.",
       },
       product: {
         eyebrow: "The application, today",
         h2: "One place for what the house needs.",
         intro: "Real screenshots of the main branch with demo data. Nothing on this page is drawn or simulated.",
         today: {
-          h3: "Today: one list, one tap.",
-          text: "Overdue first, then what is due today, then what is coming. Any member of the household marks a task done in one tap, and the next one is scheduled on its own.",
+          h3: "To do: one list, one tap.",
+          text: "Overdue first, then this week, then later. Any member of the household marks a task done in one tap, and the next one is scheduled on its own.",
           ticks: [
             "Repeat on a fixed date, after the last time, or only in a season",
             "Report a problem in two fields, with a photo if you like",
             "Calendar view and an ICS feed for your usual calendar app",
           ],
-          shot: { alt: "Today screen in a desktop browser: navigation column on the left with Today, Rooms, Projects and Budget, and the task list with Done buttons. Demo data." },
+          shot: { alt: "To do screen in a desktop browser: navigation column on the left with To do, Home, Stock and More, the overdue and this week's tasks with a check button each, and on the right the projects in progress and the rooms. Demo data." },
         },
         projects: {
           h3: "Projects, with the numbers next to them.",
           text: "Quotes and budget lines planned, committed and paid. Compare projects side by side to decide what comes first, within your yearly budget.",
-          shot: { alt: "Projects screen on a phone: no envelope set for this year with a button to set it, filters, the project Repaint the living room planned at 890 euros, and a button to compare ticked projects. Demo data." },
+          shot: { alt: "Projects screen on a phone: a yearly budget of €6,000 with €2,670 left, a search box, and two planned projects with the amount left on each, Repaint the living room (€890 left) and Redo the bathroom (planned €4,200, €870 left), above an Add a project button. Demo data." },
         },
         rooms: {
           h3: "Everything about each room.",
           text: "Equipment with its warranty, paint references, wall and floor coverings, photos of what is behind the walls. Print a QR label, scan it, land on the right sheet.",
-          shot: { alt: "Rooms screen on a phone: Living room, Kitchen, Bathroom, Hallway, Utility room and Garden. Demo data." },
+          shot: { alt: "Home screen on a phone: the tabs Rooms, Equipment, Projects and Costs, then the six rooms, Living room, Kitchen, Bathroom, Hallway, Utility room and Garden, each with its state and its next task. Demo data." },
         },
         alsoLabel: "Also included",
         also: [
@@ -152,7 +152,7 @@ export const ui: Record<Lang, Dict> = {
           { title: "A phone app", text: "iOS in beta, offline first. Use it alone on the phone or with your own server." },
           { title: "Built for the phone", text: "Bottom navigation and large touch targets; the same app on a computer." },
         ],
-        note: "These features are on the main branch. Released versions are alpha.",
+        note: "These features are on the main branch. Released versions are in beta; the latest final release is still 0.7.0.",
       },
       usage: {
         "eyebrow": "How it's used",
@@ -168,10 +168,10 @@ export const ui: Record<Lang, Dict> = {
             "The stock goes down, and the filter shows as low before you run out."
           ],
           "shot": {
-            "alt": "The Descaling task on a phone: €7.90 each time, all of it from the stock, €31.60 a year, and one water filter needed with one left in stock. Demo data."
+            "alt": "The Descaling task on a phone, down to its schedule and cost: repeated 3 months after the last time, an estimate of €7.90 each time, all of it materials from the stock, €31.60 a year, and nothing paid so far. Demo data."
           },
           "stockShot": {
-            "alt": "The stock list on a phone: the water filter, one piece left in the kitchen's top cupboard, marked Low. Demo data."
+            "alt": "The stock screen on a phone after the descaling was marked done: the water filter, one unit left in the kitchen, shown as running low and added to the To buy list with a Bought button. Demo data."
           }
         },
         "b": {
@@ -184,7 +184,7 @@ export const ui: Record<Lang, Dict> = {
             "Planned €4,200, committed €2,850, paid €480."
           ],
           "shot": {
-            "alt": "The budget of the bathroom project on a phone: tiles planned €1,200 with €480 paid, plumber planned €3,000 with €2,850 committed, and in total €870 left. Demo data."
+            "alt": "The budget of the bathroom project on a phone: tiles planned €1,200 with €480 paid, plumber planned €3,000 with €2,850 committed, €870 left in total, then the first quote, €2,850 from Linden Plumbing, accepted. Demo data."
           }
         },
         "tour": {
@@ -206,7 +206,7 @@ export const ui: Record<Lang, Dict> = {
             flowLabel: "Home Assistant calls HouseCairn",
             text: "An app runs HouseCairn inside Home Assistant (Ingress). A HACS integration shows tasks as sensors and as a to-do list where you mark them done, with a HouseCairn token limited to the homes you choose. HouseCairn never holds a Home Assistant token.",
             state: "ok",
-            pill: "Available · alpha",
+            pill: "Available · beta",
             links: [
               { href: LINKS.haApp, label: "The app" },
               { href: LINKS.haIntegration, label: "The integration" },
@@ -239,7 +239,7 @@ export const ui: Record<Lang, Dict> = {
         h2: "Honest about where it stands.",
         intro: "No dates are promised: each step is done when it is ready.",
         states: { done: "Done", now: "In progress", next: "Next" },
-        honest: "Versions 0.x are alpha: what HouseCairn stores can still change between them, so keep a backup. The edge image follows the main branch and is for testing only.",
+        honest: "HouseCairn is in beta, and the latest final release is still 0.7.0. What it stores can still change between versions, so keep a backup. The edge image follows the main branch and is for testing only.",
         roadmapLink: "Read the roadmap",
       },
       open: {
@@ -270,7 +270,8 @@ export const ui: Record<Lang, Dict> = {
       "unsupported": "Your browser cannot play this video here.",
       "download": "Download the video (MP4, 24 MB)",
       "subtitles": "Subtitles (WebVTT):",
-      "back": "Back to the home page"
+      "back": "Back to the home page",
+      "note": "This video was filmed before the new look of the application: the screens on this site are the current ones."
     },
     roadmap: {
       title: "Roadmap · HouseCairn",
@@ -307,7 +308,7 @@ export const ui: Record<Lang, Dict> = {
       title: "HouseCairn : l’entretien de votre maison, sans rien avoir à retenir",
       description:
         "L’entretien de votre maison, sans rien avoir à retenir : tâches par pièce et appareil, rappels, à racheter. Logiciel libre auto-hébergé, sur téléphone et avec Home Assistant.",
-      statusTag: "Alpha",
+      statusTag: "Bêta",
       h1: "L’entretien de votre maison, sans rien avoir à retenir.",
       lead:
         "HouseCairn suit ce dont chaque pièce et chaque appareil ont besoin, prévient le foyer à l’échéance et dit quoi racheter. Projets, devis et budget en plus. Logiciel libre auto-hébergé, relié à Home Assistant si vous l’utilisez.",
@@ -325,31 +326,31 @@ export const ui: Record<Lang, Dict> = {
       factsLabel: "En bref",
       facts: ["Logiciel libre, AGPL-3.0", "Auto-hébergé, un seul conteneur", "Aucune télémétrie", "Anglais et français"],
       heroPhone: {
-        alt: "HouseCairn sur téléphone, écran Aujourd’hui : une tâche en retard (tester le détecteur de fumée, 3 jours de retard), deux tâches pour aujourd’hui et une à venir, chacune avec un bouton Fait. Données de démonstration.",
+        alt: "HouseCairn sur téléphone, écran À faire : une chose en retard (tester le détecteur de fumée, 3 jours de retard) et trois tâches cette semaine (nettoyer le filtre de la VMC, détartrage, entretien annuel de la chaudière), chacune avec un bouton pour la cocher. Données de démonstration.",
       },
       product: {
         eyebrow: "L’application, aujourd’hui",
         h2: "Un seul endroit pour ce dont la maison a besoin.",
         intro: "De vraies captures de la branche principale, avec des données de démonstration. Rien n’est dessiné ni simulé.",
         today: {
-          h3: "Aujourd’hui : une liste, un geste.",
-          text: "D’abord le retard, puis ce qui tombe aujourd’hui, puis ce qui arrive. Chaque membre du foyer coche une tâche en un geste, et la suivante se planifie seule.",
+          h3: "À faire : une liste, un geste.",
+          text: "D’abord le retard, puis la semaine, puis la suite. Chaque membre du foyer coche une tâche en un geste, et la suivante se planifie seule.",
           ticks: [
             "Répéter à date fixe, après la dernière fois, ou seulement pendant une saison",
             "Signaler un problème en deux champs, avec une photo si besoin",
             "Vue calendrier et flux ICS pour votre agenda habituel",
           ],
-          shot: { alt: "Écran Aujourd’hui dans un navigateur d’ordinateur : colonne de navigation à gauche avec Aujourd’hui, Pièces, Projets et Budget, et la liste des tâches avec des boutons Fait. Données de démonstration." },
+          shot: { alt: "Écran À faire dans un navigateur d’ordinateur : colonne de navigation à gauche avec À faire, Maison, Stock et Plus, les tâches en retard et de la semaine avec chacune un bouton pour la cocher, et à droite les projets en cours et les pièces. Données de démonstration." },
         },
         projects: {
           h3: "Les projets, avec les chiffres à côté.",
           text: "Devis et postes prévus, engagés et payés. Comparez les projets côte à côte pour décider par quoi commencer, dans le budget de l’année.",
-          shot: { alt: "Écran Projets sur téléphone : aucune enveloppe fixée pour cette année avec un bouton pour la fixer, des filtres, le projet Repeindre le salon prévu à 890 euros et un bouton pour comparer les projets cochés. Données de démonstration." },
+          shot: { alt: "Écran Projets sur téléphone : un budget annuel de 6 000 € dont 2 670 € restants, une recherche, et deux projets prévus avec le reste de chacun, Repeindre le salon (890 € restants) et Refaire la salle de bain (prévu 4 200 €, 870 € restants), au-dessus d’un bouton Ajouter un projet. Données de démonstration." },
         },
         rooms: {
           h3: "Tout sur chaque pièce.",
           text: "Équipements et leur garantie, références de peinture, revêtements des murs et des sols, photos de ce qu’il y a derrière les murs. Une étiquette QR scannée ouvre la bonne fiche.",
-          shot: { alt: "Écran Pièces sur téléphone : Salon, Cuisine, Salle de bain, Entrée, Buanderie et Jardin. Données de démonstration." },
+          shot: { alt: "Écran Maison sur téléphone : les onglets Pièces, Équipements, Projets et Coûts, puis les six pièces, Salon, Cuisine, Salle de bain, Entrée, Buanderie et Jardin, chacune avec son état et sa prochaine tâche. Données de démonstration." },
         },
         alsoLabel: "Aussi inclus",
         also: [
@@ -361,7 +362,7 @@ export const ui: Record<Lang, Dict> = {
           { title: "Une appli téléphone", text: "iOS en bêta, hors ligne d’abord. Seul sur le téléphone ou avec votre propre serveur." },
           { title: "Pensée pour le téléphone", text: "Navigation en bas et grandes zones tactiles ; la même application sur ordinateur." },
         ],
-        note: "Ces fonctions sont dans la branche principale. Les versions publiées sont en alpha.",
+        note: "Ces fonctions sont dans la branche principale. Les versions publiées sont en bêta ; la dernière version finale reste la 0.7.0.",
       },
       usage: {
         "eyebrow": "Comment ça s’utilise",
@@ -377,10 +378,10 @@ export const ui: Record<Lang, Dict> = {
             "Le stock baisse, et le filtre est signalé bas avant d’en manquer."
           ],
           "shot": {
-            "alt": "La tâche Détartrage sur un téléphone : 7,90 € par fois, entièrement en articles du stock, 31,60 € par an, et un filtre à eau demandé avec un seul encore en stock. Données de démonstration."
+            "alt": "La tâche Détartrage sur un téléphone, jusqu’à son calendrier et son coût : répétée 3 mois après la dernière fois, une estimation de 7,90 € par fois, entièrement en fournitures du stock, 31,60 € par an, et rien de payé jusqu’ici. Données de démonstration."
           },
           "stockShot": {
-            "alt": "La liste du matériel sur un téléphone : le filtre à eau, une pièce restante dans le placard du haut de la cuisine, marqué Basse. Données de démonstration."
+            "alt": "L’écran Stock sur un téléphone après le détartrage marqué fait : le filtre à eau, une unité restante en cuisine, signalée bientôt épuisée et ajoutée à la liste À racheter avec un bouton Acheté. Données de démonstration."
           }
         },
         "b": {
@@ -393,7 +394,7 @@ export const ui: Record<Lang, Dict> = {
             "Prévu 4 200 €, engagé 2 850 €, payé 480 €."
           ],
           "shot": {
-            "alt": "Le budget du projet de salle de bain sur un téléphone : carrelage prévu 1 200 € dont 480 € payés, plombier prévu 3 000 € dont 2 850 € engagés, et au total 870 € restants. Données de démonstration."
+            "alt": "Le budget du projet de salle de bain sur un téléphone : carrelage prévu 1 200 € dont 480 € payés, plombier prévu 3 000 € dont 2 850 € engagés, 870 € restants au total, puis le premier devis, 2 850 € de Plomberie des Tilleuls, accepté. Données de démonstration."
           }
         },
         "tour": {
@@ -415,7 +416,7 @@ export const ui: Record<Lang, Dict> = {
             flowLabel: "Home Assistant appelle HouseCairn",
             text: "Une application fait tourner HouseCairn dans Home Assistant (Ingress). Une intégration HACS affiche les tâches en capteurs et en liste où on les coche, avec un jeton HouseCairn limité aux logements choisis. HouseCairn ne détient jamais de jeton Home Assistant.",
             state: "ok",
-            pill: "Disponible · alpha",
+            pill: "Disponible · bêta",
             links: [
               { href: LINKS.haApp, label: "L’application" },
               { href: LINKS.haIntegration, label: "L’intégration" },
@@ -448,7 +449,7 @@ export const ui: Record<Lang, Dict> = {
         h2: "Où en est le projet, sans détour.",
         intro: "Aucune date n’est promise : chaque étape est terminée quand elle est prête.",
         states: { done: "Fait", now: "En cours", next: "À venir" },
-        honest: "Les versions 0.x sont en alpha : ce que HouseCairn enregistre peut encore changer d’une version à l’autre, gardez donc une sauvegarde. L’image edge suit la branche principale et ne sert qu’aux tests.",
+        honest: "HouseCairn est en bêta, et la dernière version finale reste la 0.7.0. Ce qu’il enregistre peut encore changer d’une version à l’autre, gardez donc une sauvegarde. L’image edge suit la branche principale et ne sert qu’aux tests.",
         roadmapLink: "Lire la feuille de route",
       },
       open: {
@@ -479,7 +480,8 @@ export const ui: Record<Lang, Dict> = {
       "unsupported": "Votre navigateur ne peut pas lire cette vidéo ici.",
       "download": "Télécharger la vidéo (MP4, 24 Mo, en anglais)",
       "subtitles": "Sous-titres (WebVTT) :",
-      "back": "Retour à l’accueil"
+      "back": "Retour à l’accueil",
+      "note": "Cette vidéo a été filmée avant la nouvelle apparence de l’application : les écrans de ce site sont les écrans actuels."
     },
     roadmap: {
       title: "Feuille de route · HouseCairn",

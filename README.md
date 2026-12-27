@@ -14,7 +14,7 @@ Projects, quotes and budget too. It is free software that you host yourself
 This repository is the public website of HouseCairn, <https://housecairn.app>:
 English at `/`, French at `/fr/`.
 
-![The home page of housecairn.app on a desktop browser: the title "Plan your home's maintenance and renovation work, room by room.", the paragraph that says what HouseCairn does, and the first examples.](docs/screenshot.webp)
+![The home page of housecairn.app on a desktop browser: the title "Your home's upkeep, remembered for you.", the paragraph that says what HouseCairn does, the first examples, and the To do screen of the application in a browser and on a phone. The Beta status tag is above the title.](docs/screenshot.webp)
 
 For example:
 
@@ -34,7 +34,7 @@ cookies, no analytics and no external resources: the Manrope font is self-hosted
 - [housecairn](https://github.com/HouseCairn/housecairn): the web application, to install first.
 - [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons): HouseCairn as a Home Assistant app (add-on).
 - [home-assistant-housecairn](https://github.com/HouseCairn/home-assistant-housecairn): the Home Assistant integration (HACS).
-- [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, in development, not on the stores yet.
+- [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, iPhone beta on TestFlight, not on the stores yet.
 - [website](https://github.com/HouseCairn/website): the site <https://housecairn.app> (this repository).
 
 Website: <https://housecairn.app>. Documentation, in English and French:
@@ -76,8 +76,8 @@ lighthouse` needs Chrome (found automatically, or set `CHROME_PATH`).
 
 - **Only what exists.** Every feature named on the site exists on the `main` branch of
   the application; check its code or documentation before adding one. Integrations carry
-  their real state (available, partial, planned). Released versions are alpha: the site
-  says so.
+  their real state (available, partial, planned). Released versions are in beta, and the
+  latest final release is still 0.7.0: the site says so.
 - **One message.** The headline, the paragraph and the examples of the first section are
   those of the [message](https://docs.housecairn.app/developer/message/) of the
   application's documentation; change them there first.
@@ -89,7 +89,7 @@ lighthouse` needs Chrome (found automatically, or set `CHROME_PATH`).
 
 ## Privacy policy and terms of use
 
-`/privacy/` and `/terms/` (and their French pages) cover the mobile app and family sync on the
+`/privacy/` and `/terms/` (and their French pages) cover the mobile app and household sync on the
 hosted relay. They are the pages the subscription screen of the app and the listings of the
 stores link to. Every statement comes from the `main` branch of
 [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile) (`docs/threat-model.md`,
@@ -128,7 +128,9 @@ LEGAL_HOSTING_PROVIDER="Example Hosting" npm run build
 2. Create two accounts, then add the demo home to each:
    `manage.py load_demo_data --owner <e-mail> --language en`, and the same with `fr`.
 3. Sign in with each account, browser language set to match, and capture Today, Projects
-   and Rooms at 390 x 844 (phone) and Today at 1280 x 800 (desktop), at device scale 2.
+   and Rooms at 390 x 844 (phone) and Today at 1280 x 800 (desktop), at device scale 2. The
+   application calls them To do, Projects and Home since the new look; the file names keep
+   the old words.
 4. Check that nothing real is visible, then replace the files in `src/assets/app/`
    (`today-phone`, `today-desktop`, `projects-phone`, `rooms-phone`, `.en.png` and
    `.fr.png`). The build converts them to AVIF and WebP.
@@ -142,7 +144,8 @@ LEGAL_HOSTING_PROVIDER="Example Hosting" npm run build
 `/video/` and `/fr/video/` play a two-minute tour narrated in English, filmed in the demo
 home of the application, in its colours and font. There is one video: the French page shows
 the same file with French subtitles on by default; the English page has English and French
-subtitles, both off by default.
+subtitles, both off by default. The video was filmed before the new look of the application
+and shows the old screens; a line under it says so, until it is filmed again.
 
 - `public/media/housecairn-tour.mp4`: H.264 High, 1920x1080, 30 fps, AAC 128 kb/s, CRF 25,
   `+faststart` so that playback starts before the whole file is downloaded. About 24 MB:
