@@ -31,6 +31,7 @@ const labels = { en: "English", fr: "Français" } as const;
         ))}
         {v.unsupported}
       </video>
+      <p class="tour-note">{v.note}</p>
       <ul class="tour-links">
         <li><a href={media("housecairn-tour.mp4")} download hreflang="en">{v.download}</a></li>
         <li>{v.subtitles} {tracks.map((t, n) => <Fragment>{n > 0 && " · "}<a href={media(`housecairn-tour.${t}.vtt`)} hreflang={t}>{labels[t]}</a></Fragment>)}</li>

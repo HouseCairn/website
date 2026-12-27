@@ -57,7 +57,7 @@ export const LEGAL = {
   contact,
   host,
   /** Date of the last change of either page, YYYY-MM-DD. */
-  updated: "2026-12-11",
+  updated: "2026-12-27",
 } as const;
 
 const L = {
@@ -251,7 +251,7 @@ export const legal: Record<Lang, LegalDict> = {
         {
           h: "Availability and liability",
           body: [
-            "HouseCairn is in development and its versions are alpha. The hosted relay is provided without a guarantee of availability; it may be interrupted, for example for maintenance.",
+            "HouseCairn is in development and its current version is in beta; the latest final version is 0.7.0. The hosted relay is provided without a guarantee of availability; it may be interrupted, for example for maintenance.",
             "The liability of the maintainer is limited to what French law allows. Nothing in these terms limits the rights that consumers have under French and European Union law.",
           ],
         },
@@ -443,7 +443,7 @@ export const legal: Record<Lang, LegalDict> = {
         {
           h: "Disponibilité et responsabilité",
           body: [
-            "HouseCairn est en développement et ses versions sont en alpha. Le relais hébergé est fourni sans garantie de disponibilité ; il peut être interrompu, par exemple pour maintenance.",
+            "HouseCairn est en développement et sa version actuelle est en bêta ; la dernière version finale est la 0.7.0. Le relais hébergé est fourni sans garantie de disponibilité ; il peut être interrompu, par exemple pour maintenance.",
             "La responsabilité du mainteneur est limitée dans la mesure permise par le droit français. Rien dans ces conditions ne limite les droits que les consommateurs tiennent du droit français et du droit de l’Union européenne.",
           ],
         },
