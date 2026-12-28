@@ -6,24 +6,19 @@
 
 **Your home's upkeep, remembered for you.**
 
-[HouseCairn](https://github.com/HouseCairn/housecairn) tracks what each room and
-appliance needs, reminds the household when it's due, and tells you what to buy.
-Projects, quotes and budget too. It is free software that you host yourself
-(self-hosting is free), and it connects to Home Assistant if you use it.
+[HouseCairn](https://github.com/HouseCairn/housecairn) remembers the recurring
+upkeep of each room and appliance, keeps your repairs and projects with their
+quotes and contractors, and shows what your home costs you in a year. Free
+software you host yourself (self-hosting is free), with Home Assistant if you
+use it.
 
 This repository is the public website of HouseCairn, <https://housecairn.app>:
 English at `/`, French at `/fr/`.
 
+**[Visit housecairn.app](https://housecairn.app)** &nbsp;·&nbsp;
+**[Try the demo](https://demo.housecairn.app)**
+
 ![The home page of housecairn.app on a desktop browser: the title "Your home's upkeep, remembered for you.", the paragraph that says what HouseCairn does, the first examples, and the To do screen of the application in a browser and on a phone. The Beta status tag is above the title.](docs/screenshot.webp)
-
-For example:
-
-- test the smoke detector every six months, without remembering the last time;
-- clean the ventilation filter every three months, with a warning when the
-  spare filters run low;
-- book the yearly boiler service, with the boiler's model and warranty at hand;
-- repaint the living room, with its quotes and its budget, planned, committed
-  and paid.
 
 Static site built with [Astro](https://astro.build). No JavaScript in the browser, no
 cookies, no analytics and no external resources: the Manrope font is self-hosted
@@ -35,11 +30,11 @@ cookies, no analytics and no external resources: the Manrope font is self-hosted
 - [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons): HouseCairn as a Home Assistant app (add-on).
 - [home-assistant-housecairn](https://github.com/HouseCairn/home-assistant-housecairn): the Home Assistant integration (HACS).
 - [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, iPhone beta on TestFlight, not on the stores yet.
+- [housecairn-relay](https://github.com/HouseCairn/housecairn-relay): the relay for the end-to-end encrypted household sync of the phone app, in development.
 - [website](https://github.com/HouseCairn/website): the site <https://housecairn.app> (this repository).
 
 Website: <https://housecairn.app>. Documentation, in English and French:
 <https://docs.housecairn.app>.
-
 
 ## Build and preview
 
