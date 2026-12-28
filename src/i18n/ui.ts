@@ -97,11 +97,11 @@ export const ui: Record<Lang, Dict> = {
     home: {
       title: "HouseCairn: your home's upkeep, remembered for you",
       description:
-        "Your home's upkeep, remembered for you: tasks by room and appliance, reminders, what to buy. Free software, self-hosted, on your phone and with Home Assistant.",
+        "Your home's upkeep, remembered for you: recurring tasks, repairs and projects with quotes, the yearly budget. Free software, self-hosted.",
       statusTag: "Beta",
       h1: "Your home's upkeep, remembered for you.",
       lead:
-        "HouseCairn tracks what each room and appliance needs, reminds the household when it's due, and tells you what to buy. Projects, quotes and budget too. Free software you host yourself, with Home Assistant if you use it.",
+        "HouseCairn remembers the recurring upkeep of each room and appliance, keeps your repairs and projects with their quotes and contractors, and shows what your home costs you in a year. Free software you host yourself, with Home Assistant if you use it.",
       examplesLabel: "For example",
       examples: [
         "Test the smoke detector every six months, without remembering the last time.",
@@ -307,11 +307,11 @@ export const ui: Record<Lang, Dict> = {
     home: {
       title: "HouseCairn : l’entretien de votre maison, sans rien avoir à retenir",
       description:
-        "L’entretien de votre maison, sans rien avoir à retenir : tâches par pièce et appareil, rappels, à racheter. Logiciel libre auto-hébergé, sur téléphone et avec Home Assistant.",
+        "L’entretien de votre maison, sans rien avoir à retenir : tâches récurrentes, réparations, projets avec devis, budget. Logiciel libre auto-hébergé.",
       statusTag: "Bêta",
       h1: "L’entretien de votre maison, sans rien avoir à retenir.",
       lead:
-        "HouseCairn suit ce dont chaque pièce et chaque appareil ont besoin, prévient le foyer à l’échéance et dit quoi racheter. Projets, devis et budget en plus. Logiciel libre auto-hébergé, relié à Home Assistant si vous l’utilisez.",
+        "HouseCairn retient l’entretien récurrent de chaque pièce et de chaque appareil, garde vos réparations et vos projets avec leurs devis et leurs artisans, et montre ce que votre maison vous coûte sur l’année. Logiciel libre que vous hébergez vous-même, relié à Home Assistant si vous l’utilisez.",
       examplesLabel: "Par exemple",
       examples: [
         "Tester le détecteur de fumée tous les six mois, sans retenir la dernière fois.",
