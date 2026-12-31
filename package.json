@@ -20,6 +20,6 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "lighthouse": "13.6.0"
+    "lighthouse": "13.9.1"
   }
 }
